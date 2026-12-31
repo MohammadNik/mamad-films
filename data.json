@@ -29,13 +29,17 @@
           "episode": 433,
           "title": "شربت ذغال‌اخته قسمت ۴۳۳ دوبله فارسی",
           "embed_url": "https://ifilo.net/embed/CcLslnC",
-          "source_url": "https://ifilo.net/v/CcLslnC"
+          "source_url": "https://ifilo.net/v/CcLslnC",
+          "hls_url": "https://ice.ifilo.net/filo/video/TVRRd05TOHhNQzh4TUE9PQ==/VFVOcmIyTXhTQT09/hls/dumbo.m3u8",
+          "quality": "240"
         },
         {
           "episode": 432,
           "title": "شربت ذغال‌اخته قسمت ۴۳۲ دوبله فارسی",
           "embed_url": "https://ifilo.net/embed/O6Nvee8",
-          "source_url": "https://ifilo.net/v/O6Nvee8"
+          "source_url": "https://ifilo.net/v/O6Nvee8",
+          "hls_url": "https://ice.ifilo.net/filo/video/TVRRd05TOHhNQzh3T0E9PQ==/WW1NNGVWbGxhZz09/hls/dumbo.m3u8",
+          "quality": "720"
         }
       ],
       "id": "sharbat",
