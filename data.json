@@ -1,1 +1,46 @@
-{"series": [{"emoji": "💖", "episodes": [], "id": "eshghe-abadi", "source": "https://youtube.com/@eshghe_abadi", "title": "عشق ابدی"}, {"emoji": "🍽️", "episodes": [{"episode": 4, "size_mb": 244, "source_url": "https://www.youtube.com/watch?v=y2-rxigYH1o", "title": "دورهمی قسمت ۴", "url": "https://pomf2.lain.la/f/c84n5s9w.mp4"}], "id": "dorehami", "source": "https://youtube.com/@zan-e-rooz", "title": "دورهمی"}, {"emoji": "🍒", "episodes": [{"episode": 433, "source_url": "https://www.aparat.com/v/hvi96ld", "title": "شربت ذغال‌اخته قسمت ۴۳۳ دوبله فارسی", "url": "https://pomf2.lain.la/f/5i6wt3dj.mp4", "size_mb": 193}, {"episode": 432, "source_url": "https://www.aparat.com/v/lcz3lgv", "title": "شربت ذغال‌اخته قسمت ۴۳۲ دوبله فارسی", "url": "https://pomf2.lain.la/f/ehgl7py4.mp4", "size_mb": 180}], "id": "sharbat", "source": "https://t.me/CitySerial", "title": "شربت ذغال‌اخته"}]}
+{
+  "series": [
+    {
+      "emoji": "💖",
+      "episodes": [],
+      "id": "eshghe-abadi",
+      "source": "https://youtube.com/@eshghe_abadi",
+      "title": "عشق ابدی"
+    },
+    {
+      "emoji": "🍽️",
+      "episodes": [
+        {
+          "episode": 4,
+          "size_mb": 244,
+          "source_url": "https://www.youtube.com/watch?v=y2-rxigYH1o",
+          "title": "دورهمی قسمت ۴",
+          "url": "https://pomf2.lain.la/f/c84n5s9w.mp4"
+        }
+      ],
+      "id": "dorehami",
+      "source": "https://youtube.com/@zan-e-rooz",
+      "title": "دورهمی"
+    },
+    {
+      "emoji": "🍒",
+      "episodes": [
+        {
+          "episode": 433,
+          "title": "شربت ذغال‌اخته قسمت ۴۳۳ دوبله فارسی",
+          "embed_url": "https://ifilo.net/embed/CcLslnC",
+          "source_url": "https://ifilo.net/v/CcLslnC"
+        },
+        {
+          "episode": 432,
+          "title": "شربت ذغال‌اخته قسمت ۴۳۲ دوبله فارسی",
+          "embed_url": "https://ifilo.net/embed/O6Nvee8",
+          "source_url": "https://ifilo.net/v/O6Nvee8"
+        }
+      ],
+      "id": "sharbat",
+      "source": "https://ifilo.net/video/playlist/1746626821355606",
+      "title": "شربت ذغال‌اخته"
+    }
+  ]
+}

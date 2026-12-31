@@ -16,7 +16,8 @@ header{text-align:center;padding:28px 16px 8px}h1{font-size:2.2rem;margin:0}.sub
 .back{background:#ffffff22;color:#fff;border:2px solid #ffffff55;border-radius:999px;padding:12px 26px;font-size:1.15rem;font-family:inherit;cursor:pointer}
 .ep{background:#ffffff14;border:1px solid #ffffff2a;border-radius:20px;padding:18px;margin:18px 0}
 .ep h3{margin:0 0 12px;font-size:1.45rem}
-video{width:100%;border-radius:14px;background:#000;aspect-ratio:16/9}
+video,iframe{width:100%;border:0;border-radius:14px;background:#000;aspect-ratio:16/9}
+.playbtn{display:block;width:100%;border:none;cursor:pointer;background:linear-gradient(135deg,#e91e63,#ff7043);color:#fff;border-radius:18px;padding:22px;font-family:inherit;font-size:1.5rem;font-weight:bold;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .empty{text-align:center;font-size:1.4rem;padding:50px 10px;opacity:.95}
 .hidden{display:none}
 .card{padding:0;overflow:hidden}.card img{width:100%;height:190px;object-fit:cover;object-position:top;display:block}.card .txt{padding:18px 22px 22px}.hero{width:100%;max-height:340px;object-fit:cover;object-position:top;border-radius:22px;margin:16px 0 4px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
@@ -50,11 +51,17 @@ function openSeries(id){
  document.getElementById('series').classList.remove('hidden');
  document.getElementById('seriesTitle').textContent=s.emoji+' '+s.title;
  const sp=document.getElementById('seriesPoster');sp.src=POSTERS[s.id]||'';sp.alt=s.title;sp.style.display=POSTERS[s.id]?'block':'none';
- document.getElementById('episodes').innerHTML=s.episodes.length? s.episodes.map(e=>`
+ document.getElementById('episodes').innerHTML=s.episodes.length? s.episodes.map((e,i)=>`
   <div class="ep"><h3>${e.title}</h3>
-  <video controls preload="metadata" playsinline src="${e.url}"></video></div>`).join('')
+  ${e.embed_url?`<button class="playbtn" onclick="playEmbed(this,'${e.embed_url}')">▶ پخش قسمت ${e.episode.toLocaleString('fa-IR')}</button>`
+  :`<video controls preload="metadata" playsinline src="${e.url}"></video>`}</div>`).join('')
   : '<div class="empty">🌸 قسمت جدید به‌زودی می‌آید</div>';
  window.scrollTo(0,0);
+}
+function playEmbed(btn,url){
+ const f=document.createElement('iframe');
+ f.src=url;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;
+ btn.replaceWith(f);
 }
 function showHome(){
  document.querySelectorAll('video').forEach(v=>v.pause());
