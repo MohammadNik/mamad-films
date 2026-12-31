@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فیلم‌های من 🎬</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:linear-gradient(160deg,#1a1033,#3b1054 55%,#6d1b4e);color:#fff;min-height:100vh}
+header{text-align:center;padding:28px 16px 8px}h1{font-size:2.2rem;margin:0}.sub{opacity:.85;font-size:1.05rem}
+.wrap{max-width:900px;margin:auto;padding:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+.card{border:none;cursor:pointer;text-align:right;color:#fff;border-radius:22px;padding:26px 22px;font-family:inherit;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s}
+.card:hover{transform:translateY(-3px)}.card .emoji{font-size:3rem}.card h2{margin:10px 0 6px;font-size:1.7rem}.card p{margin:0;opacity:.9;font-size:1.05rem}
+.c1{background:linear-gradient(135deg,#e91e63,#ff7043)}.c2{background:linear-gradient(135deg,#00897b,#26a69a)}.c3{background:linear-gradient(135deg,#5e35b1,#3949ab)}
+.back{background:#ffffff22;color:#fff;border:2px solid #ffffff55;border-radius:999px;padding:12px 26px;font-size:1.15rem;font-family:inherit;cursor:pointer}
+.ep{background:#ffffff14;border:1px solid #ffffff2a;border-radius:20px;padding:18px;margin:18px 0}
+.ep h3{margin:0 0 12px;font-size:1.45rem}
+video{width:100%;border-radius:14px;background:#000;aspect-ratio:16/9}
+.empty{text-align:center;font-size:1.4rem;padding:50px 10px;opacity:.95}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><h1>🎬 فیلم‌های من</h1><p class="sub">روی سریال بزن و قسمت رو ببین</p></header>
+<div class="wrap">
+<div id="home"><div class="cards" id="cards"></div></div>
+<div id="series" class="hidden">
+<button class="back" onclick="showHome()">⬅ برگرد</button>
+<h2 id="seriesTitle" style="font-size:2rem"></h2>
+<div id="episodes"></div>
+</div>
+</div>
+<script>
+let DATA=null;
+fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{DATA=d;renderHome()});
+function renderHome(){
+ document.getElementById('cards').innerHTML=DATA.series.map((s,i)=>`
+ <button class="card c${i+1}" onclick="openSeries('${s.id}')">
+ <div class="emoji">${s.emoji}</div><h2>${s.title}</h2>
+ <p>${s.episodes.length? s.episodes.length+' قسمت آماده دیدن' : 'قسمت جدید به‌زودی'}</p></button>`).join('');
+}
+function openSeries(id){
+ const s=DATA.series.find(x=>x.id===id);
+ document.getElementById('home').classList.add('hidden');
+ document.getElementById('series').classList.remove('hidden');
+ document.getElementById('seriesTitle').textContent=s.emoji+' '+s.title;
+ document.getElementById('episodes').innerHTML=s.episodes.length? s.episodes.map(e=>`
+  <div class="ep"><h3>${e.title}</h3>
+  <video controls preload="metadata" playsinline src="${e.url}"></video></div>`).join('')
+  : '<div class="empty">🌸 قسمت جدید به‌زودی می‌آید</div>';
+ window.scrollTo(0,0);
+}
+function showHome(){
+ document.querySelectorAll('video').forEach(v=>v.pause());
+ document.getElementById('series').classList.add('hidden');
+ document.getElementById('home').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
