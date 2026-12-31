@@ -31,7 +31,12 @@
           "embed_url": "https://www.mp4.ir/embed?Watch=233470-326226614",
           "source_url": "https://www.mp4.ir/Video?Watch=233470-326226614",
           "hls_url": "https://df25.mp4.ir/video/2026/12/233470-326226614/m3u8/233470-326226614.m3u8?v=2",
-          "quality": "1080"
+          "quality": "720",
+          "qualities": [
+            480,
+            720,
+            1080
+          ]
         },
         {
           "episode": 432,
@@ -39,7 +44,10 @@
           "embed_url": "https://ifilo.net/embed/O6Nvee8",
           "source_url": "https://ifilo.net/v/O6Nvee8",
           "hls_url": "https://ice.ifilo.net/filo/video/TVRRd05TOHhNQzh3T0E9PQ==/WW1NNGVWbGxhZz09/hls/dumbo.m3u8",
-          "quality": "720"
+          "quality": "720",
+          "qualities": [
+            720
+          ]
         }
       ],
       "id": "sharbat",

@@ -20,6 +20,7 @@ video,iframe{width:100%;border:0;border-radius:14px;background:#000;aspect-ratio
 .playbtn{display:block;width:100%;border:none;cursor:pointer;background:linear-gradient(135deg,#e91e63,#ff7043);color:#fff;border-radius:18px;padding:22px;font-family:inherit;font-size:1.5rem;font-weight:bold;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .empty{text-align:center;font-size:1.4rem;padding:50px 10px;opacity:.95}
 .hidden{display:none}
+.qualitybox{margin:0 0 14px}.qualitylabel{font-size:1.25rem;font-weight:bold;margin-bottom:10px}.qualitybtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px}.qbtn{min-height:64px;border:3px solid #ffffff66;border-radius:16px;background:#ffffff22;color:#fff;font-family:inherit;font-size:1.35rem;font-weight:bold;cursor:pointer;padding:12px}.qbtn.selected{background:linear-gradient(135deg,#ffb300,#ff7043);border-color:#fff;color:#2b1035;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .card{padding:0;overflow:hidden}.card img{width:100%;height:190px;object-fit:cover;object-position:top;display:block}.card .txt{padding:18px 22px 22px}.hero{width:100%;max-height:340px;object-fit:cover;object-position:top;border-radius:22px;margin:16px 0 4px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 </style>
 </head>
@@ -53,11 +54,37 @@ function openSeries(id){
  document.getElementById('seriesTitle').textContent=s.emoji+' '+s.title;
  const sp=document.getElementById('seriesPoster');sp.src=POSTERS[s.id]||'';sp.alt=s.title;sp.style.display=POSTERS[s.id]?'block':'none';
  document.getElementById('episodes').innerHTML=s.episodes.length? s.episodes.map((e,i)=>`
-  <div class="ep"><h3>${e.title}</h3>
+  <div class="ep" data-quality="${e.quality||720}"><h3>${e.title}</h3>
+  ${e.qualities?`<div class="qualitybox"><div class="qualitylabel">کیفیت فیلم:</div><div class="qualitybtns">${e.qualities.map(q=>`<button type="button" class="qbtn ${String(q)===String(e.quality||720)?'selected':''}" data-quality="${q}" onclick="setQuality(this,${q})">${q.toLocaleString('fa-IR')}</button>`).join('')}</div></div>`:''}
   ${e.embed_url?`<button class="playbtn" onclick="playEpisode(this,'${e.hls_url||''}','${e.embed_url}')">▶ پخش قسمت ${e.episode.toLocaleString('fa-IR')}</button>`
   :`<video controls preload="metadata" playsinline src="${e.url}"></video>`}</div>`).join('')
   : '<div class="empty">🌸 قسمت جدید به‌زودی می‌آید</div>';
  window.scrollTo(0,0);
+}
+
+function findLevel(hls,quality){
+ const levels=hls.levels||[];
+ let idx=levels.findIndex(l=>Number(l.height)===Number(quality));
+ if(idx<0) idx=levels.findIndex(l=>(l.url||[]).some(u=>new RegExp('(^|[/_-])'+quality+'p?([/_.-]|$)').test(u)));
+ if(idx<0){
+  const known=levels.map((l,i)=>({i,h:Number(l.height)||0})).filter(x=>x.h);
+  if(known.length){
+   known.sort((a,b)=>Math.abs(a.h-quality)-Math.abs(b.h-quality));
+   idx=known[0].i;
+  }
+ }
+ return idx;
+}
+function applyQuality(ep){
+ if(!ep||!ep._hls)return;
+ const idx=findLevel(ep._hls,Number(ep.dataset.quality||720));
+ if(idx>=0){ep._hls.currentLevel=idx;ep._hls.nextLevel=idx;}
+}
+function setQuality(btn,quality){
+ const ep=btn.closest('.ep');
+ ep.dataset.quality=quality;
+ ep.querySelectorAll('.qbtn').forEach(b=>b.classList.toggle('selected',Number(b.dataset.quality)===Number(quality)));
+ applyQuality(ep);
 }
 function playEmbed(btn,url){
  const f=document.createElement('iframe');
@@ -65,6 +92,7 @@ function playEmbed(btn,url){
  btn.replaceWith(f);
 }
 function playEpisode(btn,hlsUrl,embedUrl){
+ const ep=btn.closest('.ep');
  if(!hlsUrl){playEmbed(btn,embedUrl);return;}
  const v=document.createElement('video');
  v.controls=true;v.playsInline=true;v.autoplay=true;
@@ -75,10 +103,12 @@ function playEpisode(btn,hlsUrl,embedUrl){
  v.addEventListener('canplay',()=>{done=true;clearTimeout(timer);v.play().catch(()=>{});});
  if(window.Hls&&Hls.isSupported()){
   const hls=new Hls({startLevel:-1,capLevelToPlayerSize:false});
+  if(ep)ep._hls=hls;
   hls.loadSource(hlsUrl);hls.attachMedia(v);
   hls.on(Hls.Events.MANIFEST_PARSED,(ev,data)=>{
-   const top=data.levels.length-1;
-   hls.startLevel=top;hls.currentLevel=top;hls.nextLevel=top;
+   const wanted=Number(ep&&ep.dataset.quality||720);
+   const idx=findLevel(hls,wanted);
+   if(idx>=0){hls.startLevel=idx;hls.currentLevel=idx;hls.nextLevel=idx;}
   });
   hls.on(Hls.Events.ERROR,(ev,data)=>{if(data.fatal)fallback();});
  }else if(v.canPlayType('application/vnd.apple.mpegurl')){
