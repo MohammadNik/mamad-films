@@ -55,7 +55,7 @@ function openSeries(id){
  const sp=document.getElementById('seriesPoster');sp.src=POSTERS[s.id]||'';sp.alt=s.title;sp.style.display=POSTERS[s.id]?'block':'none';
  document.getElementById('episodes').innerHTML=s.episodes.length? s.episodes.map((e,i)=>`
   <div class="ep" data-quality="${e.quality||720}"><h3>${e.title}</h3>
-  ${e.qualities?`<div class="qualitybox"><div class="qualitylabel">کیفیت فیلم:</div><div class="qualitybtns">${e.qualities.map(q=>`<button type="button" class="qbtn ${String(q)===String(e.quality||720)?'selected':''}" data-quality="${q}" onclick="setQuality(this,${q})">${q.toLocaleString('fa-IR')}</button>`).join('')}</div></div>`:''}
+  ${(e.qualities||e.mp4_qualities)?`<div class="qualitybox"><div class="qualitylabel">کیفیت فیلم:</div><div class="qualitybtns">${(e.qualities||Object.keys(e.mp4_qualities)).map(q=>`<button type="button" class="qbtn ${String(q)===String(e.quality||720)?'selected':''}" data-quality="${q}" ${e.mp4_qualities?`data-url="${e.mp4_qualities[q]}"`:''} onclick="setQuality(this,${q})">${Number(q).toLocaleString('fa-IR')}</button>`).join('')}</div></div>`:''}
   ${e.embed_url?`<button class="playbtn" onclick="playEpisode(this,'${e.hls_url||''}','${e.embed_url}')">▶ پخش قسمت ${e.episode.toLocaleString('fa-IR')}</button>`
   :`<video controls preload="metadata" playsinline src="${e.url}"></video>`}</div>`).join('')
   : '<div class="empty">🌸 قسمت جدید به‌زودی می‌آید</div>';
@@ -84,6 +84,16 @@ function setQuality(btn,quality){
  const ep=btn.closest('.ep');
  ep.dataset.quality=quality;
  ep.querySelectorAll('.qbtn').forEach(b=>b.classList.toggle('selected',Number(b.dataset.quality)===Number(quality)));
+ if(btn.dataset.url){
+  const v=ep.querySelector('video');
+  if(v&&v.getAttribute('src')!==btn.dataset.url){
+   const t=v.currentTime||0, wasPlaying=!v.paused&&!v.ended;
+   v.src=btn.dataset.url;
+   v.addEventListener('loadedmetadata',()=>{try{v.currentTime=t}catch(e){} if(wasPlaying)v.play().catch(()=>{});},{once:true});
+   v.load();
+  }
+  return;
+ }
  applyQuality(ep);
 }
 function playEmbed(btn,url){

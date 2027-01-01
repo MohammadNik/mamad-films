@@ -8,7 +8,13 @@
           "size_mb": 382,
           "source_url": "https://www.youtube.com/watch?v=dalJSGRDdks",
           "title": "عشق ابدی قسمت ۱۵",
-          "url": "https://pomf2.lain.la/f/utqj56e9.mp4"
+          "url": "https://pomf2.lain.la/f/utqj56e9.mp4",
+          "quality": "480",
+          "mp4_qualities": {
+            "360": "https://pomf2.lain.la/f/ebsbdstn.mp4",
+            "480": "https://pomf2.lain.la/f/utqj56e9.mp4"
+          },
+          "size_mb_360": 204
         }
       ],
       "id": "eshghe-abadi",
