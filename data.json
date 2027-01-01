@@ -2,7 +2,15 @@
   "series": [
     {
       "emoji": "💖",
-      "episodes": [],
+      "episodes": [
+        {
+          "episode": 15,
+          "size_mb": 382,
+          "source_url": "https://www.youtube.com/watch?v=dalJSGRDdks",
+          "title": "عشق ابدی قسمت ۱۵",
+          "url": "https://pomf2.lain.la/f/utqj56e9.mp4"
+        }
+      ],
       "id": "eshghe-abadi",
       "source": "https://youtube.com/@eshghe_abadi",
       "title": "عشق ابدی"
